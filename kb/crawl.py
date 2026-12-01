@@ -186,7 +186,7 @@ def read_page(path) -> dict:
         meta[key.strip()] = value.strip()
     for key in ("links", "symbols"):
         meta[key] = [v for v in meta.get(key, "").split(", ") if v]
-    meta["slug"] = str(path).rsplit("/", 1)[-1][:-3]
+    meta["slug"] = str(path).replace("\\", "/").rsplit("/", 1)[-1][:-3]
     meta["markdown"] = body
     return meta
 
